@@ -15,6 +15,8 @@ public class GameState {
     private final Set<Position> goalPositions;
     private final Deque<GameCommand> undoStack;
     private int moveCount;
+    private final Position initialPlayerPosition;
+    private final Set<Position> initialBoxPositions;
 
     public GameState(
             Cell[][] grid,
@@ -28,10 +30,24 @@ public class GameState {
         this.grid = copyGrid(grid);
         this.playerPosition = Objects.requireNonNull(playerPosition, "playerPosition must not be null");
         this.boxPositions = new LinkedHashSet<>(Objects.requireNonNull(boxes, "boxes must not be null"));
+        this.initialPlayerPosition = this.playerPosition;
+        this.initialBoxPositions = Collections.unmodifiableSet(
+        new LinkedHashSet<>(this.boxPositions)
+        );
+
         this.goalPositions = Collections.unmodifiableSet(
                 new LinkedHashSet<>(Objects.requireNonNull(goals, "goals must not be null"))
         );
+        
         this.undoStack = new ArrayDeque<>();
+        this.moveCount = 0;
+    }
+
+    public void restart() {
+        this.playerPosition = this.initialPlayerPosition;
+        this.boxPositions.clear();
+        this.boxPositions.addAll(this.initialBoxPositions);
+        this.undoStack.clear();
         this.moveCount = 0;
     }
 

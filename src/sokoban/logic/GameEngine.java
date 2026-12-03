@@ -57,7 +57,13 @@ public class GameEngine {
         return deadlockDetector.findDeadlockedBoxes(state);
     }
 
+    
     public boolean isLevelCompleted() {
         return state.isWon();
     }
+
+    public void restart() {
+        state.restart();
+    }
+
 }
