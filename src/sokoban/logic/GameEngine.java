@@ -1,0 +1,63 @@
+package sokoban.logic;
+
+import sokoban.model.Direction;
+import sokoban.model.GameState;
+import sokoban.model.Position;
+import java.util.Objects;
+import java.util.Set;
+
+public class GameEngine {
+    private final GameState state;
+    private DeadlockDetector deadlockDetector;
+
+    public GameEngine(GameState state, DeadlockDetector deadlockDetector) {
+        this.state = Objects.requireNonNull(state);
+        this.deadlockDetector = Objects.requireNonNull(deadlockDetector);
+    }
+
+    public GameState getState() {
+        return state;
+    }
+
+    public void setDeadlockDetector(DeadlockDetector deadlockDetector) {
+        this.deadlockDetector = Objects.requireNonNull(deadlockDetector);
+    }
+
+    public boolean move(Direction direction) {
+        if (direction == null || state.isWon()) {
+            return false;
+        }
+
+        Position nextPos = state.getPlayerPosition().translate(direction);
+
+        GameCommand command = state.isInside(nextPos) && state.hasBoxAt(nextPos)
+                ? new PushCommand(direction)
+                : new MoveCommand(direction);
+
+        if (command.execute(state)) {
+            state.pushCommand(command);
+            return true;
+        }
+
+        return false;
+    }
+
+    public boolean undo() {
+        GameCommand last = state.popCommand();
+
+        if (last == null) {
+            return false;
+        }
+
+        last.undo(state);
+        return true;
+    }
+
+    public Set<Position> getDeadlockedBoxes() {
+        return deadlockDetector.findDeadlockedBoxes(state);
+    }
+
+    public boolean isLevelCompleted() {
+        return state.isWon();
+    }
+}
