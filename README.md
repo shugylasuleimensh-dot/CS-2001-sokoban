@@ -22,8 +22,12 @@ players can cross but boxes cannot enter. `^` is a purple gate: players can
 enter only by moving up into it from below, then leave in any direction.
 Regular boxes can enter purple. Gravity boxes can be pushed through it, but
 when falling from above they stop on top of it instead of falling through.
+Pushing a row of boxes moves the whole chain, including G boxes; gravity is
+applied after the push.
 
 Level 1 has one red G box and takes five pushes to reach the goal. Level 2's
 gravity box must reach the goal; its static support box does not count toward
-winning. Level 3 uses a purple gate and the supplied maze layout. More levels
-will be added from the layouts supplied for levels 4 through 6.
+winning. Level 3 uses a purple gate and the supplied maze layout. Level 4's
+four static boxes are support boxes; only its G box must reach the goal. Level
+5 uses the yellow player-only tiles. Level 6 has two G boxes and one goal;
+either gravity box can be placed on the goal to win.
