@@ -1,4 +1,4 @@
-TITLE: Level 1 - Warmup
-#####
-#@$.#
-#####
+TITLE: Level 1 - Five pushes
+#########
+#@G    .#
+#########

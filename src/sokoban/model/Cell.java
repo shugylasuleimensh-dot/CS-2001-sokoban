@@ -16,5 +16,9 @@ public abstract class Cell {
 
     public abstract boolean isPassable();
 
+    public boolean canHoldBox() {
+        return isPassable();
+    }
+
     public abstract char getBaseSymbol();
 }

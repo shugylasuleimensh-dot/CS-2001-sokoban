@@ -28,17 +28,28 @@ public class GameEngine {
             return false;
         }
 
-        Position nextPos = state.getPlayerPosition().translate(direction);
+        try {
+            Position nextPos = state.getPlayerPosition().translate(direction);
 
-        GameCommand command = state.isInside(nextPos) && state.hasBoxAt(nextPos)
-                ? new PushCommand(direction)
-                : new MoveCommand(direction);
+            GameCommand command = state.isInside(nextPos) && state.hasBoxAt(nextPos)
+                    ? new PushCommand(direction)
+                    : new MoveCommand(direction);
 
-        if (command.execute(state)) {
-            state.pushCommand(command);
-            return true;
+            Position playerBefore = state.getPlayerPosition();
+            Set<Position> boxesBefore = Set.copyOf(state.getBoxPositions());
+            Set<Position> gravityBoxesBefore = Set.copyOf(state.getGravityBoxPositions());
+            Set<Position> supportBoxesBefore = Set.copyOf(state.getSupportBoxPositions());
+            int movesBefore = state.getMoveCount();
+            if (command.execute(state)) {
+                state.applyGravity();
+                state.pushCommand(new TurnCommand(
+                        playerBefore, boxesBefore, gravityBoxesBefore,
+                        supportBoxesBefore, movesBefore));
+                return true;
+            }
+        } catch (IllegalArgumentException ignored) {
+            // Translating at the top or left edge must be a blocked move.
         }
-
         return false;
     }
 

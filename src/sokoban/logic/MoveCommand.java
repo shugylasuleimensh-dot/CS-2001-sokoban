@@ -1,6 +1,7 @@
 package sokoban.logic;
 
 import sokoban.model.Direction;
+import sokoban.model.FloorCell;
 import sokoban.model.GameState;
 import sokoban.model.Position;
 import java.util.Objects;
@@ -19,6 +20,11 @@ public class MoveCommand implements GameCommand {
         Position target = current.translate(direction);
 
         if (!state.isInside(target) || !state.getCellAt(target).isPassable() || state.hasBoxAt(target)) {
+            return false;
+        }
+        if (state.getCellAt(target) instanceof FloorCell
+                && ((FloorCell) state.getCellAt(target)).isUpwardEntryOnly()
+                && direction != Direction.UP) {
             return false;
         }
 
